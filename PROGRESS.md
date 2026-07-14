@@ -1,0 +1,15 @@
+# Progress — Keydojo
+
+**Status:** Todo
+
+## Roadmap (mirrors SPEC.md MVP)
+- [ ] Shortcut packs (VSCode + Vim), selectable
+- [ ] Drill mode: prompt → capture chord → grade
+- [ ] Chord capture & normalization module (pure, unit-tested)
+- [ ] SM-2 scheduler module (pure, unit-tested, localStorage-persisted)
+- [ ] Progress dashboard (due/learned/accuracy, survives reload)
+
+## Session log
+<!-- newest last: "- <date>: <what was done, what's next>" -->
+- 2026-07-14: Repo seeded by Ideator (spec + roadmap). No code yet. Next: scaffold
+  Vite + React + TS project and build the pure SM-2 scheduler module with tests.
