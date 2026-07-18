@@ -1,6 +1,6 @@
 # Progress — Keydojo
 
-**Status:** Todo
+**Status:** In progress
 
 ## Roadmap (mirrors SPEC.md MVP)
 - [ ] Shortcut packs (VSCode + Vim), selectable
@@ -13,3 +13,4 @@
 <!-- newest last: "- <date>: <what was done, what's next>" -->
 - 2026-07-14: Repo seeded by Ideator (spec + roadmap). No code yet. Next: scaffold
   Vite + React + TS project and build the pure SM-2 scheduler module with tests.
+- 2026-07-18: ticket #1 — Scaffold Vite + React + TypeScript project with npm scripts (PR #1)
