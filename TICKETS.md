@@ -1,0 +1,25 @@
+# Tickets — Keydojo
+
+- **Deadline:** 2026-07-24
+- **Total:** 14
+- **Cadence:** one PR per build firing, hourly 6–11 PM ET, quota = ceil(remaining / days_left)
+
+Ordered so the repo stays runnable throughout: scaffolding first, pure logic next,
+UI on top, polish last.
+
+| # | Ticket | Status | PR | Date |
+|---|--------|--------|----|------|
+| 1 | Scaffold Vite + React + TypeScript project with npm scripts | todo | | |
+| 2 | Add Vitest setup, test script, and a smoke test | todo | | |
+| 3 | Chord types + `normalizeChord` module (canonical modifier order) | todo | | |
+| 4 | Unit tests for chord normalization incl. per-OS Cmd/Ctrl handling | todo | | |
+| 5 | `useKeyCapture` hook turning keydown events into canonical chords | todo | | |
+| 6 | SM-2 scheduler module: card model + `review(card, quality)` | todo | | |
+| 7 | Unit tests for SM-2 intervals, ease clamping, and due selection | todo | | |
+| 8 | localStorage persistence layer with schema version + migration guard | todo | | |
+| 9 | Pack format + VSCode shortcut pack data | todo | | |
+| 10 | Vim shortcut pack data + pack selection logic | todo | | |
+| 11 | Drill UI: action prompt, live chord capture, grading feedback | todo | | |
+| 12 | Drill session flow: due queue, session length, end-of-session summary | todo | | |
+| 13 | Progress dashboard: due today, learned count, per-pack accuracy | todo | | |
+| 14 | README (how to run, how to add a pack) + polish pass | todo | | |
