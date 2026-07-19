@@ -11,7 +11,7 @@ UI on top, polish last.
 |---|--------|--------|----|------|
 | 1 | Scaffold Vite + React + TypeScript project with npm scripts | done | #1 | 2026-07-18 |
 | 2 | Add Vitest setup, test script, and a smoke test | done | #2 | 2026-07-19 |
-| 3 | Chord types + `normalizeChord` module (canonical modifier order) | todo | | |
+| 3 | Chord types + `normalizeChord` module (canonical modifier order) | done | #3 | 2026-07-19 |
 | 4 | Unit tests for chord normalization incl. per-OS Cmd/Ctrl handling | todo | | |
 | 5 | `useKeyCapture` hook turning keydown events into canonical chords | todo | | |
 | 6 | SM-2 scheduler module: card model + `review(card, quality)` | todo | | |
