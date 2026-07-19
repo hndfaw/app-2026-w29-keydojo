@@ -10,7 +10,7 @@ UI on top, polish last.
 | # | Ticket | Status | PR | Date |
 |---|--------|--------|----|------|
 | 1 | Scaffold Vite + React + TypeScript project with npm scripts | done | #1 | 2026-07-18 |
-| 2 | Add Vitest setup, test script, and a smoke test | todo | | |
+| 2 | Add Vitest setup, test script, and a smoke test | done | #2 | 2026-07-19 |
 | 3 | Chord types + `normalizeChord` module (canonical modifier order) | todo | | |
 | 4 | Unit tests for chord normalization incl. per-OS Cmd/Ctrl handling | todo | | |
 | 5 | `useKeyCapture` hook turning keydown events into canonical chords | todo | | |

@@ -14,3 +14,4 @@
 - 2026-07-14: Repo seeded by Ideator (spec + roadmap). No code yet. Next: scaffold
   Vite + React + TS project and build the pure SM-2 scheduler module with tests.
 - 2026-07-18: ticket #1 — Scaffold Vite + React + TypeScript project with npm scripts (PR #1)
+- 2026-07-19: ticket #2 — Add Vitest setup, test script, and a smoke test (PR #2)
