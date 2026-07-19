@@ -2,7 +2,9 @@
 
 - **Deadline:** 2026-07-24
 - **Total:** 14
-- **Cadence:** one PR per build firing, hourly 6–11 PM ET, quota = ceil(remaining / days_left)
+- **Cadence:** one PR per build firing, hourly 6–11 PM ET,
+  quota = ceil((remaining + opened_today) / days_left) — start-of-day remaining, so the
+  quota stays fixed across the day instead of shrinking as the day's own PRs land.
 
 Ordered so the repo stays runnable throughout: scaffolding first, pure logic next,
 UI on top, polish last.
