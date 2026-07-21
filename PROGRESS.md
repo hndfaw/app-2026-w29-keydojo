@@ -5,7 +5,7 @@
 ## Roadmap (mirrors SPEC.md MVP)
 - [ ] Shortcut packs (VSCode + Vim), selectable
 - [ ] Drill mode: prompt → capture chord → grade
-- [ ] Chord capture & normalization module (pure, unit-tested)
+- [x] Chord capture & normalization module (pure, unit-tested)
 - [ ] SM-2 scheduler module (pure, unit-tested, localStorage-persisted)
 - [ ] Progress dashboard (due/learned/accuracy, survives reload)
 
@@ -17,3 +17,4 @@
 - 2026-07-19: ticket #2 — Add Vitest setup, test script, and a smoke test (PR #2)
 - 2026-07-19: ticket #3 — Chord types + `normalizeChord` module (canonical modifier order) (PR #3)
 - 2026-07-19: ticket #4 — Unit tests for chord normalization incl. per-OS Cmd/Ctrl handling (PR #4)
+- 2026-07-21: ticket #5 — `useKeyCapture` hook turning keydown events into canonical chords (PR #5)

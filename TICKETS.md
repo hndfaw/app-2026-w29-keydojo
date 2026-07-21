@@ -15,7 +15,7 @@ UI on top, polish last.
 | 2 | Add Vitest setup, test script, and a smoke test | done | #2 | 2026-07-19 |
 | 3 | Chord types + `normalizeChord` module (canonical modifier order) | done | #3 | 2026-07-19 |
 | 4 | Unit tests for chord normalization incl. per-OS Cmd/Ctrl handling | done | #4 | 2026-07-19 |
-| 5 | `useKeyCapture` hook turning keydown events into canonical chords | todo | | |
+| 5 | `useKeyCapture` hook turning keydown events into canonical chords | done | #5 | 2026-07-21 |
 | 6 | SM-2 scheduler module: card model + `review(card, quality)` | todo | | |
 | 7 | Unit tests for SM-2 intervals, ease clamping, and due selection | todo | | |
 | 8 | localStorage persistence layer with schema version + migration guard | todo | | |
