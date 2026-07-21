@@ -49,6 +49,38 @@ describe('review', () => {
     expect(card.due).toBe(NOW + DAY_MS)
   })
 
+  it('follows the exact SM-2 progression for a perfect-recall card', () => {
+    // ease before each review:      2.5  2.6  2.7   2.8   2.9
+    // interval = round(prev x ease):  1    6   16    45   131
+    const expected = [
+      { interval: 1, ease: 2.6 },
+      { interval: 6, ease: 2.7 },
+      { interval: 16, ease: 2.8 },
+      { interval: 45, ease: 2.9 },
+      { interval: 131, ease: 3.0 },
+    ]
+    let card = createCard('a', NOW)
+    for (const step of expected) {
+      const reviewedAt = card.due
+      card = review(card, 5, reviewedAt)
+      expect(card.interval).toBe(step.interval)
+      expect(card.ease).toBeCloseTo(step.ease)
+      expect(card.due).toBe(reviewedAt + step.interval * DAY_MS)
+    }
+    expect(card.repetitions).toBe(expected.length)
+  })
+
+  it('rounds interval x ease to whole days', () => {
+    // Two q=3 reviews leave ease at 2.22; the third success schedules
+    // round(6 x 2.22) = round(13.32) = 13 days, not a fractional interval.
+    let card = createCard('a', NOW)
+    card = review(card, 3, card.due) // interval 1, ease 2.36
+    card = review(card, 3, card.due) // interval 6, ease 2.22
+    card = review(card, 3, card.due)
+    expect(card.interval).toBe(13)
+    expect(Number.isInteger(card.interval)).toBe(true)
+  })
+
   it('adjusts ease by the SM-2 formula', () => {
     expect(review(createCard('a', NOW), 5, NOW).ease).toBeCloseTo(2.6)
     expect(review(createCard('a', NOW), 4, NOW).ease).toBeCloseTo(2.5)
@@ -59,6 +91,41 @@ describe('review', () => {
     let card = createCard('a', NOW)
     for (let i = 0; i < 12; i++) card = review(card, 3, card.due)
     expect(card.ease).toBe(MIN_EASE)
+  })
+
+  it('decreases ease monotonically to the floor under repeated q=3', () => {
+    // q=3 subtracts 0.14 per review: 2.5, 2.36, ..., 1.38, then clamps at 1.3
+    // on the 9th review instead of continuing to 1.24.
+    let card = createCard('a', NOW)
+    let previous = card.ease
+    for (let i = 0; i < 9; i++) {
+      card = review(card, 3, card.due)
+      expect(card.ease).toBeLessThanOrEqual(previous)
+      expect(card.ease).toBeGreaterThanOrEqual(MIN_EASE)
+      previous = card.ease
+    }
+    expect(card.ease).toBe(MIN_EASE)
+  })
+
+  it('keeps growing intervals once ease is pinned at the floor', () => {
+    let card = createCard('a', NOW)
+    for (let i = 0; i < 10; i++) card = review(card, 3, card.due)
+    expect(card.ease).toBe(MIN_EASE)
+
+    const before = card.interval
+    card = review(card, 3, card.due)
+    expect(card.interval).toBe(Math.round(before * MIN_EASE))
+    expect(card.interval).toBeGreaterThan(before)
+  })
+
+  it('treats quality 3 as the success boundary and 2 as failure', () => {
+    const card = createCard('a', NOW)
+    const pass = review(card, 3, NOW)
+    expect(pass.repetitions).toBe(1)
+
+    const fail = review(pass, 2, pass.due)
+    expect(fail.repetitions).toBe(0)
+    expect(fail.interval).toBe(1)
   })
 
   it('resets repetitions and interval on failure without touching ease', () => {
@@ -126,5 +193,30 @@ describe('selectDue', () => {
   it('returns an empty list when nothing is due', () => {
     const future: Card = { ...createCard('future', NOW), due: NOW + DAY_MS }
     expect(selectDue([future], NOW)).toEqual([])
+  })
+
+  it('keeps input order for cards due at the same time', () => {
+    const first: Card = { ...createCard('first', NOW), due: NOW - DAY_MS }
+    const second: Card = { ...createCard('second', NOW), due: NOW - DAY_MS }
+    const third: Card = { ...createCard('third', NOW), due: NOW - DAY_MS }
+
+    expect(selectDue([first, second, third], NOW).map((c) => c.id)).toEqual([
+      'first',
+      'second',
+      'third',
+    ])
+  })
+
+  it('does not mutate the input array', () => {
+    const overdue: Card = { ...createCard('overdue', NOW), due: NOW - DAY_MS }
+    const future: Card = { ...createCard('future', NOW), due: NOW + DAY_MS }
+    const cards = [future, overdue]
+
+    selectDue(cards, NOW)
+    expect(cards.map((c) => c.id)).toEqual(['future', 'overdue'])
+  })
+
+  it('handles an empty card list', () => {
+    expect(selectDue([], NOW)).toEqual([])
   })
 })
