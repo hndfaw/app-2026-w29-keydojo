@@ -19,3 +19,4 @@
 - 2026-07-19: ticket #4 — Unit tests for chord normalization incl. per-OS Cmd/Ctrl handling (PR #4)
 - 2026-07-21: ticket #5 — `useKeyCapture` hook turning keydown events into canonical chords (PR #5)
 - 2026-07-21: ticket #6 — SM-2 scheduler module: card model + `review(card, quality)` (PR #6)
+- 2026-07-21: ticket #7 — Unit tests for SM-2 intervals, ease clamping, and due selection (PR #7)
