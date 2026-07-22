@@ -18,7 +18,7 @@ UI on top, polish last.
 | 5 | `useKeyCapture` hook turning keydown events into canonical chords | done | #5 | 2026-07-21 |
 | 6 | SM-2 scheduler module: card model + `review(card, quality)` | done | #6 | 2026-07-21 |
 | 7 | Unit tests for SM-2 intervals, ease clamping, and due selection | done | #7 | 2026-07-21 |
-| 8 | localStorage persistence layer with schema version + migration guard | todo | | |
+| 8 | localStorage persistence layer with schema version + migration guard | done | #8 | 2026-07-22 |
 | 9 | Pack format + VSCode shortcut pack data | todo | | |
 | 10 | Vim shortcut pack data + pack selection logic | todo | | |
 | 11 | Drill UI: action prompt, live chord capture, grading feedback | todo | | |

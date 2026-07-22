@@ -6,7 +6,7 @@
 - [ ] Shortcut packs (VSCode + Vim), selectable
 - [ ] Drill mode: prompt → capture chord → grade
 - [x] Chord capture & normalization module (pure, unit-tested)
-- [ ] SM-2 scheduler module (pure, unit-tested, localStorage-persisted)
+- [x] SM-2 scheduler module (pure, unit-tested, localStorage-persisted)
 - [ ] Progress dashboard (due/learned/accuracy, survives reload)
 
 ## Session log
@@ -20,3 +20,4 @@
 - 2026-07-21: ticket #5 — `useKeyCapture` hook turning keydown events into canonical chords (PR #5)
 - 2026-07-21: ticket #6 — SM-2 scheduler module: card model + `review(card, quality)` (PR #6)
 - 2026-07-21: ticket #7 — Unit tests for SM-2 intervals, ease clamping, and due selection (PR #7)
+- 2026-07-22: ticket #8 — localStorage persistence layer with schema version + migration guard (PR #8)
