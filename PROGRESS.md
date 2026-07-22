@@ -21,3 +21,4 @@
 - 2026-07-21: ticket #6 — SM-2 scheduler module: card model + `review(card, quality)` (PR #6)
 - 2026-07-21: ticket #7 — Unit tests for SM-2 intervals, ease clamping, and due selection (PR #7)
 - 2026-07-22: ticket #8 — localStorage persistence layer with schema version + migration guard (PR #8)
+- 2026-07-22: ticket #9 — Pack format + VSCode shortcut pack data (PR #9)
