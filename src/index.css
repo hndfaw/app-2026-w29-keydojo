@@ -14,3 +14,63 @@ body {
   margin: 0 auto;
   padding: 2rem 1rem;
 }
+
+.drill {
+  margin-top: 2rem;
+  padding: 1.5rem;
+  border: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  border-radius: 8px;
+}
+
+.drill-action {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+}
+
+.drill-feedback {
+  margin-top: 1rem;
+  min-height: 3.5rem;
+}
+
+.drill-feedback p {
+  margin: 0 0 0.5rem;
+}
+
+.drill-hint {
+  opacity: 0.7;
+}
+
+.drill-hit {
+  color: #1a7f37;
+}
+
+.drill-miss {
+  color: #cf222e;
+}
+
+@media (prefers-color-scheme: dark) {
+  .drill-hit {
+    color: #3fb950;
+  }
+
+  .drill-miss {
+    color: #f85149;
+  }
+}
+
+.drill-note {
+  opacity: 0.7;
+  font-size: 0.9rem;
+}
+
+.drill-chord kbd {
+  display: inline-block;
+  margin: 0 0.15rem;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid color-mix(in srgb, currentColor 35%, transparent);
+  border-bottom-width: 2px;
+  border-radius: 4px;
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+}
