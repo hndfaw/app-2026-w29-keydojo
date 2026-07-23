@@ -21,7 +21,7 @@ UI on top, polish last.
 | 8 | localStorage persistence layer with schema version + migration guard | done | #8 | 2026-07-22 |
 | 9 | Pack format + VSCode shortcut pack data | done | #9 | 2026-07-22 |
 | 10 | Vim shortcut pack data + pack selection logic | done | #10 | 2026-07-22 |
-| 11 | Drill UI: action prompt, live chord capture, grading feedback | todo | | |
+| 11 | Drill UI: action prompt, live chord capture, grading feedback | done | #11 | 2026-07-23 |
 | 12 | Drill session flow: due queue, session length, end-of-session summary | todo | | |
 | 13 | Progress dashboard: due today, learned count, per-pack accuracy | todo | | |
 | 14 | README (how to run, how to add a pack) + polish pass | todo | | |

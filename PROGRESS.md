@@ -4,7 +4,7 @@
 
 ## Roadmap (mirrors SPEC.md MVP)
 - [x] Shortcut packs (VSCode + Vim), selectable
-- [ ] Drill mode: prompt → capture chord → grade
+- [x] Drill mode: prompt → capture chord → grade
 - [x] Chord capture & normalization module (pure, unit-tested)
 - [x] SM-2 scheduler module (pure, unit-tested, localStorage-persisted)
 - [ ] Progress dashboard (due/learned/accuracy, survives reload)
@@ -23,3 +23,4 @@
 - 2026-07-22: ticket #8 — localStorage persistence layer with schema version + migration guard (PR #8)
 - 2026-07-22: ticket #9 — Pack format + VSCode shortcut pack data (PR #9)
 - 2026-07-22: ticket #10 — Vim shortcut pack data + pack selection logic (PR #10)
+- 2026-07-23: ticket #11 — Drill UI: action prompt, live chord capture, grading feedback (PR #11)
