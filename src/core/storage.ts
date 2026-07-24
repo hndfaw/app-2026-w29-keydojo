@@ -22,10 +22,16 @@
 import type { Card } from './scheduler'
 
 /** Bump this whenever the persisted shape changes, and add a `migrate` step. */
-export const SCHEMA_VERSION = 1
+export const SCHEMA_VERSION = 2
 
 /** The default localStorage key. Callers may override for tests or namespacing. */
 export const STORAGE_KEY = 'keydojo:state'
+
+/** Lifetime graded-drill tallies for one card. A hit is quality >= 3. */
+export interface ReviewStats {
+  hits: number
+  total: number
+}
 
 /** The application state we persist between sessions. */
 export interface PersistedState {
@@ -33,6 +39,8 @@ export interface PersistedState {
   cards: Card[]
   /** Id of the pack the user last selected, or null if none chosen yet. */
   selectedPack: string | null
+  /** Review tallies per card id, feeding the progress dashboard. */
+  stats: Record<string, ReviewStats>
 }
 
 /** The on-disk envelope: a schema version wrapping the payload. */
@@ -43,7 +51,7 @@ interface Envelope {
 
 /** A pristine state for a first-time user or an unreadable save. */
 export function defaultState(): PersistedState {
-  return { cards: [], selectedPack: null }
+  return { cards: [], selectedPack: null, stats: {} }
 }
 
 /** Type guard: is this a plausible `Card`? Used to reject corrupt payloads. */
@@ -59,11 +67,25 @@ function isCard(value: unknown): value is Card {
   )
 }
 
+/** Type guard: is this a plausible `ReviewStats`? */
+function isReviewStats(value: unknown): value is ReviewStats {
+  if (typeof value !== 'object' || value === null) return false
+  const s = value as Record<string, unknown>
+  return typeof s.hits === 'number' && typeof s.total === 'number'
+}
+
+/** Type guard for the `stats` map. */
+function isStats(value: unknown): value is Record<string, ReviewStats> {
+  if (typeof value !== 'object' || value === null || Array.isArray(value)) return false
+  return Object.values(value).every(isReviewStats)
+}
+
 /** Type guard for a decoded `PersistedState`. */
 function isPersistedState(value: unknown): value is PersistedState {
   if (typeof value !== 'object' || value === null) return false
   const s = value as Record<string, unknown>
   if (!Array.isArray(s.cards) || !s.cards.every(isCard)) return false
+  if (!isStats(s.stats)) return false
   return s.selectedPack === null || typeof s.selectedPack === 'string'
 }
 
@@ -83,9 +105,14 @@ function migrate(raw: unknown): PersistedState | null {
     return null
   }
 
-  // v1 is the current shape; validate and accept. Future versions add
-  // migration steps above this line before the final validation.
-  if (isPersistedState(env.state)) return env.state
+  let state = env.state
+
+  // v1 → v2: review tallies were added; an older save simply has none yet.
+  if (version < 2 && typeof state === 'object' && state !== null) {
+    state = { ...(state as Record<string, unknown>), stats: {} }
+  }
+
+  if (isPersistedState(state)) return state
   return null
 }
 
