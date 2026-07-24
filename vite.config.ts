@@ -3,6 +3,7 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  base: '/app-2026-w29-keydojo/',
   plugins: [react()],
   test: {
     environment: 'jsdom',
