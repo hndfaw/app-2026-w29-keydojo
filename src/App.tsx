@@ -1,16 +1,47 @@
 import { useMemo, useState } from 'react'
 import { Drill } from './components/Drill'
 import { detectPlatform } from './core/chord'
+import { review, type Quality } from './core/scheduler'
+import { buildSession, summarize, type SessionItem } from './core/session'
+import { loadState, saveState, type PersistedState } from './core/storage'
 import { selectedShortcuts } from './packs'
 
 function App() {
   const platform = useMemo(() => detectPlatform(navigator.userAgent), [])
-  const items = useMemo(() => selectedShortcuts(null), [])
 
-  // Cycle the default pack in order for now; ticket 12 replaces this with the
-  // scheduler's due queue and per-card grading.
+  const [state, setState] = useState<PersistedState>(() => loadState(window.localStorage))
+  const items = useMemo(() => selectedShortcuts(state.selectedPack), [state.selectedPack])
+
+  // The queue is fixed when the session starts; reviews only reschedule cards
+  // for later sessions, so drills never reshuffle mid-session.
+  const [queue, setQueue] = useState<SessionItem[]>(() =>
+    buildSession(items, state.cards, Date.now()),
+  )
   const [position, setPosition] = useState(0)
-  const current = items[position % items.length]
+  const [qualities, setQualities] = useState<Quality[]>([])
+
+  const current: SessionItem | undefined = queue[position]
+
+  const handleResult = (quality: Quality) => {
+    if (!current) return
+    const reviewed = review(current.card, quality, Date.now())
+    const next: PersistedState = {
+      ...state,
+      cards: [...state.cards.filter((card) => card.id !== reviewed.id), reviewed],
+    }
+    setState(next)
+    saveState(window.localStorage, next)
+    setQualities((graded) => [...graded, quality])
+    setPosition((p) => p + 1)
+  }
+
+  const startSession = () => {
+    setQueue(buildSession(items, state.cards, Date.now()))
+    setPosition(0)
+    setQualities([])
+  }
+
+  const summary = summarize(qualities)
 
   return (
     <main className="app">
@@ -19,12 +50,37 @@ function App() {
         Learn keyboard shortcuts by muscle memory — a spaced-repetition trainer
         for the shortcuts you keep forgetting.
       </p>
-      <Drill
-        key={position}
-        shortcut={current.shortcut}
-        platform={platform}
-        onResult={() => setPosition((p) => p + 1)}
-      />
+      {current ? (
+        <>
+          <p className="session-progress">
+            {position + 1} / {queue.length}
+          </p>
+          <Drill
+            key={position}
+            shortcut={current.shortcut}
+            platform={platform}
+            onResult={handleResult}
+          />
+        </>
+      ) : summary.total > 0 ? (
+        <section className="session-end">
+          <h2>Session complete</h2>
+          <p role="status">
+            You recalled {summary.hits} of {summary.total} —{' '}
+            {Math.round(summary.accuracy * 100)}% accuracy.
+          </p>
+          <button type="button" onClick={startSession}>
+            Start next session
+          </button>
+        </section>
+      ) : (
+        <section className="session-end">
+          <h2>All caught up</h2>
+          <p role="status">
+            Nothing is due right now — come back later for your next review.
+          </p>
+        </section>
+      )}
     </main>
   )
 }
