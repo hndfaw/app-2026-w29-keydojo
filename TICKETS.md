@@ -23,7 +23,7 @@ UI on top, polish last.
 | 10 | Vim shortcut pack data + pack selection logic | done | #10 | 2026-07-22 |
 | 11 | Drill UI: action prompt, live chord capture, grading feedback | done | #11 | 2026-07-23 |
 | 12 | Drill session flow: due queue, session length, end-of-session summary | done | #12 | 2026-07-24 |
-| 13 | Progress dashboard: due today, learned count, per-pack accuracy | todo | | |
+| 13 | Progress dashboard: due today, learned count, per-pack accuracy | done | #13 | 2026-07-24 |
 | 14 | README (how to run, how to add a pack) + polish pass | todo | | |
 | 15 | GitHub Pages deploy + CI: vite base path, ci.yml (vitest+build on PR), deploy.yml | todo | | |
 | 16 | Definition-of-done pass: LICENSE, live-URL check, machine cleanup, mark Done | todo | | |
