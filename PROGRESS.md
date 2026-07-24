@@ -27,3 +27,4 @@
 - 2026-07-24: ticket #12 — Drill session flow: due queue, session length, end-of-session summary (PR #12)
 - 2026-07-24: ticket #13 — Progress dashboard: due today, learned count, per-pack accuracy (PR #13)
 - 2026-07-24: ticket #14 — README (how to run, how to add a pack) + polish pass (PR #14)
+- 2026-07-24: ticket #15 — GitHub Pages deploy + CI: vite base path, ci.yml, deploy.yml (PR #15)
