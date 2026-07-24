@@ -26,7 +26,7 @@ UI on top, polish last.
 | 13 | Progress dashboard: due today, learned count, per-pack accuracy | done | #13 | 2026-07-24 |
 | 14 | README (how to run, how to add a pack) + polish pass | done | #14 | 2026-07-24 |
 | 15 | GitHub Pages deploy + CI: vite base path, ci.yml (vitest+build on PR), deploy.yml | done | #15 | 2026-07-24 |
-| 16 | Definition-of-done pass: LICENSE, live-URL check, machine cleanup, mark Done | todo | | |
+| 16 | Definition-of-done pass: LICENSE, live-URL check, machine cleanup, mark Done | done | #16 | 2026-07-24 |
 
 ## Specs for tickets 15–16 (so any Builder session implements exactly this)
 

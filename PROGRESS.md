@@ -1,6 +1,6 @@
 # Progress — Keydojo
 
-**Status:** In progress
+**Status:** Done
 
 ## Roadmap (mirrors SPEC.md MVP)
 - [x] Shortcut packs (VSCode + Vim), selectable
@@ -28,3 +28,4 @@
 - 2026-07-24: ticket #13 — Progress dashboard: due today, learned count, per-pack accuracy (PR #13)
 - 2026-07-24: ticket #14 — README (how to run, how to add a pack) + polish pass (PR #14)
 - 2026-07-24: ticket #15 — GitHub Pages deploy + CI: vite base path, ci.yml, deploy.yml (PR #15)
+- 2026-07-24: ticket #16 — Definition-of-done pass: LICENSE, live-URL check, machine cleanup, mark Done (PR #16)
