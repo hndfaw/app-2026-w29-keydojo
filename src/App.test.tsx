@@ -103,6 +103,34 @@ describe('App', () => {
     expect(screen.getByText('Toggle line comment')).toBeInTheDocument()
   })
 
+  it('renders a pack picker defaulting to the VSCode pack', () => {
+    render(<App />)
+    expect(screen.getByRole('combobox', { name: 'Pack' })).toHaveValue('vscode')
+  })
+
+  it('switches packs, persists the choice, and starts a fresh session', () => {
+    render(<App />)
+    failDrill()
+    fireEvent.change(screen.getByRole('combobox', { name: 'Pack' }), {
+      target: { value: 'vim' },
+    })
+    // First shortcut of the Vim pack, back at position 1.
+    expect(screen.getByText(`1 / ${SESSION_LENGTH}`)).toBeInTheDocument()
+    expect(screen.getByText('Enter insert mode before the cursor')).toBeInTheDocument()
+    expect(loadState(window.localStorage).selectedPack).toBe('vim')
+  })
+
+  it('keeps the selected pack across a fresh mount', () => {
+    const first = render(<App />)
+    fireEvent.change(screen.getByRole('combobox', { name: 'Pack' }), {
+      target: { value: 'vim' },
+    })
+    first.unmount()
+    render(<App />)
+    expect(screen.getByRole('combobox', { name: 'Pack' })).toHaveValue('vim')
+    expect(screen.getByText('Enter insert mode before the cursor')).toBeInTheDocument()
+  })
+
   it('resumes with the persisted cards on a fresh mount', () => {
     const first = render(<App />)
     for (let i = 0; i < SESSION_LENGTH; i++) failDrill()
