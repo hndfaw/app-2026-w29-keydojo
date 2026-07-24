@@ -8,11 +8,13 @@ repetition (SM-2) drives the whole thing into your fingers. Ships with VSCode an
 
 Everything runs in the browser; progress lives in `localStorage`. No backend, no accounts.
 
+**Try it live:** <https://hndfaw.github.io/app-2026-w29-keydojo/>
+
 ## Run it
 
 ```sh
 npm install
-npm run dev      # http://localhost:5173/
+npm run dev      # http://localhost:5173/app-2026-w29-keydojo/
 ```
 
 Other scripts:
@@ -90,6 +92,22 @@ The interesting logic is deliberately kept in `src/core/` with unit tests next t
 module; React is only the shell around it.
 
 See [`SPEC.md`](./SPEC.md) for the full plan and [`PROGRESS.md`](./PROGRESS.md) for status.
+
+## Deploy
+
+The app deploys to GitHub Pages at
+<https://hndfaw.github.io/app-2026-w29-keydojo/> — every push to `main` triggers
+`.github/workflows/deploy.yml`, which builds and publishes `dist/`. Pull requests run
+`.github/workflows/ci.yml` (tests + build). Nothing to do manually; merge to `main` and
+the site updates in about a minute.
+
+`vite.config.ts` sets `base: '/app-2026-w29-keydojo/'` so assets resolve under the
+project-Pages subpath. If you fork this under a different repo name, change `base` to
+match (or remove it for a custom domain).
+
+## License
+
+[MIT](./LICENSE)
 
 ---
 
