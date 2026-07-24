@@ -5,7 +5,7 @@ import { detectPlatform } from './core/chord'
 import { review, type Quality } from './core/scheduler'
 import { buildSession, summarize, type SessionItem } from './core/session'
 import { loadState, saveState, type PersistedState } from './core/storage'
-import { ALL_PACKS, selectedShortcuts } from './packs'
+import { ALL_PACKS, resolvePackId, selectedShortcuts } from './packs'
 
 function App() {
   const platform = useMemo(() => detectPlatform(navigator.userAgent), [])
@@ -50,6 +50,18 @@ function App() {
     setQualities([])
   }
 
+  // Switching packs persists the choice and starts a fresh session from the new
+  // pack. Graded drills are already saved as they happen, so abandoning the
+  // rest of the current queue loses nothing.
+  const handlePackChange = (packId: string) => {
+    const next: PersistedState = { ...state, selectedPack: packId }
+    setState(next)
+    saveState(window.localStorage, next)
+    setQueue(buildSession(selectedShortcuts(packId), next.cards, Date.now()))
+    setPosition(0)
+    setQualities([])
+  }
+
   const summary = summarize(qualities)
 
   return (
@@ -59,6 +71,19 @@ function App() {
         Learn keyboard shortcuts by muscle memory — a spaced-repetition trainer
         for the shortcuts you keep forgetting.
       </p>
+      <label className="pack-picker">
+        Pack{' '}
+        <select
+          value={resolvePackId(state.selectedPack)}
+          onChange={(event) => handlePackChange(event.target.value)}
+        >
+          {ALL_PACKS.map((pack) => (
+            <option key={pack.id} value={pack.id}>
+              {pack.name}
+            </option>
+          ))}
+        </select>
+      </label>
       {current ? (
         <>
           <p className="session-progress">
