@@ -85,6 +85,37 @@ body {
   font-size: 0.9rem;
 }
 
+.dashboard {
+  margin-top: 2rem;
+}
+
+.dashboard h2 {
+  margin: 0 0 0.5rem;
+  font-size: 1.1rem;
+}
+
+.dashboard table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.dashboard th,
+.dashboard td {
+  padding: 0.4rem 0.6rem;
+  text-align: left;
+  border-bottom: 1px solid color-mix(in srgb, currentColor 15%, transparent);
+}
+
+.dashboard thead th {
+  font-size: 0.85rem;
+  opacity: 0.7;
+}
+
+.dashboard tbody th {
+  font-weight: 600;
+}
+
 .drill-chord kbd {
   display: inline-block;
   margin: 0 0.15rem;

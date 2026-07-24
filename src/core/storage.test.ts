@@ -41,13 +41,14 @@ describe('storage', () => {
 
   it('returns default state when nothing is stored', () => {
     expect(loadState(storage)).toEqual(defaultState())
-    expect(defaultState()).toEqual({ cards: [], selectedPack: null })
+    expect(defaultState()).toEqual({ cards: [], selectedPack: null, stats: {} })
   })
 
   it('round-trips a saved state', () => {
     const state: PersistedState = {
       cards: [createCard('vscode:go-to-definition', 1000), createCard('vim:save', 2000)],
       selectedPack: 'vscode',
+      stats: { 'vscode:go-to-definition': { hits: 3, total: 4 } },
     }
     expect(saveState(storage, state)).toBe(true)
     expect(loadState(storage)).toEqual(state)
@@ -61,10 +62,30 @@ describe('storage', () => {
   })
 
   it('honors a custom key', () => {
-    const state = { cards: [createCard('a', 0)], selectedPack: null }
+    const state = { cards: [createCard('a', 0)], selectedPack: null, stats: {} }
     saveState(storage, state, 'other:key')
     expect(storage.getItem(STORAGE_KEY)).toBeNull()
     expect(loadState(storage, 'other:key')).toEqual(state)
+  })
+
+  it('migrates a v1 save by starting it with empty stats', () => {
+    const cards = [createCard('vscode:quick-open', 500)]
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({ version: 1, state: { cards, selectedPack: 'vscode' } }),
+    )
+    expect(loadState(storage)).toEqual({ cards, selectedPack: 'vscode', stats: {} })
+  })
+
+  it('discards a payload with corrupt stats', () => {
+    storage.setItem(
+      STORAGE_KEY,
+      JSON.stringify({
+        version: SCHEMA_VERSION,
+        state: { cards: [], selectedPack: null, stats: { a: { hits: 'nope', total: 1 } } },
+      }),
+    )
+    expect(loadState(storage)).toEqual(defaultState())
   })
 
   it('falls back to default on malformed JSON', () => {
@@ -75,7 +96,7 @@ describe('storage', () => {
   it('discards a save from a newer schema version', () => {
     storage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ version: SCHEMA_VERSION + 1, state: { cards: [], selectedPack: null } }),
+      JSON.stringify({ version: SCHEMA_VERSION + 1, state: defaultState() }),
     )
     expect(loadState(storage)).toEqual(defaultState())
   })
@@ -90,7 +111,7 @@ describe('storage', () => {
       STORAGE_KEY,
       JSON.stringify({
         version: SCHEMA_VERSION,
-        state: { cards: [{ id: 'x', ease: 'nope' }], selectedPack: null },
+        state: { cards: [{ id: 'x', ease: 'nope' }], selectedPack: null, stats: {} },
       }),
     )
     expect(loadState(storage)).toEqual(defaultState())
@@ -99,7 +120,10 @@ describe('storage', () => {
   it('discards a payload with a wrong-typed selectedPack', () => {
     storage.setItem(
       STORAGE_KEY,
-      JSON.stringify({ version: SCHEMA_VERSION, state: { cards: [], selectedPack: 42 } }),
+      JSON.stringify({
+        version: SCHEMA_VERSION,
+        state: { cards: [], selectedPack: 42, stats: {} },
+      }),
     )
     expect(loadState(storage)).toEqual(defaultState())
   })
@@ -113,7 +137,7 @@ describe('storage', () => {
   })
 
   it('clears stored state', () => {
-    saveState(storage, { cards: [createCard('a', 0)], selectedPack: 'vscode' })
+    saveState(storage, { cards: [createCard('a', 0)], selectedPack: 'vscode', stats: {} })
     clearState(storage)
     expect(loadState(storage)).toEqual(defaultState())
   })

@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from '@testing-library/react'
+import { fireEvent, render, screen, within } from '@testing-library/react'
 import { beforeEach, describe, expect, it } from 'vitest'
 import App from './App'
 import { MAX_ATTEMPTS } from './components/Drill'
@@ -69,6 +69,28 @@ describe('App', () => {
     failDrill()
     const { cards } = loadState(window.localStorage)
     expect(cards.map((c) => c.id)).toEqual(['vscode:command-palette', 'vscode:quick-open'])
+  })
+
+  it('records a review tally for every graded drill', () => {
+    render(<App />)
+    // Hit the first drill (Ctrl+Shift+P on non-mac), fail the second.
+    keydown({ key: 'p', code: 'KeyP', ctrlKey: true, shiftKey: true })
+    fireEvent.click(screen.getByRole('button', { name: 'Next' }))
+    failDrill()
+    const { stats } = loadState(window.localStorage)
+    expect(stats['vscode:command-palette']).toEqual({ hits: 1, total: 1 })
+    expect(stats['vscode:quick-open']).toEqual({ hits: 0, total: 1 })
+  })
+
+  it('shows the progress dashboard when the session ends', () => {
+    render(<App />)
+    expect(screen.queryByRole('heading', { name: 'Progress' })).not.toBeInTheDocument()
+    for (let i = 0; i < SESSION_LENGTH; i++) failDrill()
+    expect(screen.getByRole('heading', { name: 'Progress' })).toBeInTheDocument()
+    // Every drill failed, so the VSCode row shows 10 attempts at 0% accuracy.
+    const row = screen.getByRole('row', { name: /VSCode/ })
+    expect(within(row).getByText('0%')).toBeInTheDocument()
+    expect(within(row).getByText(`0 / ${SESSION_LENGTH * 2}`)).toBeInTheDocument()
   })
 
   it('starts a fresh session from the summary screen', () => {

@@ -1,10 +1,11 @@
 import { useMemo, useState } from 'react'
+import { Dashboard } from './components/Dashboard'
 import { Drill } from './components/Drill'
 import { detectPlatform } from './core/chord'
 import { review, type Quality } from './core/scheduler'
 import { buildSession, summarize, type SessionItem } from './core/session'
 import { loadState, saveState, type PersistedState } from './core/storage'
-import { selectedShortcuts } from './packs'
+import { ALL_PACKS, selectedShortcuts } from './packs'
 
 function App() {
   const platform = useMemo(() => detectPlatform(navigator.userAgent), [])
@@ -25,9 +26,17 @@ function App() {
   const handleResult = (quality: Quality) => {
     if (!current) return
     const reviewed = review(current.card, quality, Date.now())
+    const tally = state.stats[reviewed.id] ?? { hits: 0, total: 0 }
     const next: PersistedState = {
       ...state,
       cards: [...state.cards.filter((card) => card.id !== reviewed.id), reviewed],
+      stats: {
+        ...state.stats,
+        [reviewed.id]: {
+          hits: tally.hits + (quality >= 3 ? 1 : 0),
+          total: tally.total + 1,
+        },
+      },
     }
     setState(next)
     saveState(window.localStorage, next)
@@ -62,24 +71,29 @@ function App() {
             onResult={handleResult}
           />
         </>
-      ) : summary.total > 0 ? (
-        <section className="session-end">
-          <h2>Session complete</h2>
-          <p role="status">
-            You recalled {summary.hits} of {summary.total} —{' '}
-            {Math.round(summary.accuracy * 100)}% accuracy.
-          </p>
-          <button type="button" onClick={startSession}>
-            Start next session
-          </button>
-        </section>
       ) : (
-        <section className="session-end">
-          <h2>All caught up</h2>
-          <p role="status">
-            Nothing is due right now — come back later for your next review.
-          </p>
-        </section>
+        <>
+          {summary.total > 0 ? (
+            <section className="session-end">
+              <h2>Session complete</h2>
+              <p role="status">
+                You recalled {summary.hits} of {summary.total} —{' '}
+                {Math.round(summary.accuracy * 100)}% accuracy.
+              </p>
+              <button type="button" onClick={startSession}>
+                Start next session
+              </button>
+            </section>
+          ) : (
+            <section className="session-end">
+              <h2>All caught up</h2>
+              <p role="status">
+                Nothing is due right now — come back later for your next review.
+              </p>
+            </section>
+          )}
+          <Dashboard packs={ALL_PACKS} cards={state.cards} stats={state.stats} now={Date.now()} />
+        </>
       )}
     </main>
   )
