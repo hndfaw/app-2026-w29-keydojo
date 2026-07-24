@@ -24,3 +24,4 @@
 - 2026-07-22: ticket #9 — Pack format + VSCode shortcut pack data (PR #9)
 - 2026-07-22: ticket #10 — Vim shortcut pack data + pack selection logic (PR #10)
 - 2026-07-23: ticket #11 — Drill UI: action prompt, live chord capture, grading feedback (PR #11)
+- 2026-07-24: ticket #12 — Drill session flow: due queue, session length, end-of-session summary (PR #12)
