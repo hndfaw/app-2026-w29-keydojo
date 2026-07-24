@@ -26,3 +26,4 @@
 - 2026-07-23: ticket #11 — Drill UI: action prompt, live chord capture, grading feedback (PR #11)
 - 2026-07-24: ticket #12 — Drill session flow: due queue, session length, end-of-session summary (PR #12)
 - 2026-07-24: ticket #13 — Progress dashboard: due today, learned count, per-pack accuracy (PR #13)
+- 2026-07-24: ticket #14 — README (how to run, how to add a pack) + polish pass (PR #14)
