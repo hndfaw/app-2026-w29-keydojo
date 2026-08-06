@@ -108,8 +108,3 @@ match (or remove it for a custom domain).
 ## License
 
 [MIT](./LICENSE)
-
----
-
-*Built weekly as part of [weekly-lab](https://github.com/hndfaw?tab=repositories&q=weekly-lab) —
-one app idea per week, invented and built by Claude Code sessions.*
